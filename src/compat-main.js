@@ -23,6 +23,21 @@ function patchWebContents(wc) {
   if (wc.__antswordLoaderPatched) return;
   wc.__antswordLoaderPatched = true;
 
+  // AntSword wires application menu items as
+  //   event.sender.send.bind(event.sender, 'menubar', 'settings-language')
+  // Electron calls menu click handlers with (menuItem, focusedWindow, event),
+  // which those bound sends append to the IPC arguments. Modern Electron's
+  // structured clone rejects the trailing objects ("An object could not be
+  // cloned"), so the menu command is silently dropped. AntSword's 'menubar'
+  // channel only ever carries the single command string.
+  const originalSend = wc.send.bind(wc);
+  wc.send = function send(channel, ...args) {
+    if (channel === 'menubar' && args.length > 1) {
+      args = args.slice(0, 1);
+    }
+    return originalSend(channel, ...args);
+  };
+
   const originalOn = wc.on.bind(wc);
   const windowOpenListeners = [];
   let openHandlerInstalled = false;
