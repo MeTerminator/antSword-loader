@@ -1,0 +1,22 @@
+{
+  "name": "antsword-loader",
+  "productName": "AntSword-Loader",
+  "version": "4.0.4",
+  "description": "AntSword Loader for macOS Apple Silicon (arm64) and other platforms",
+  "main": "src/main.js",
+  "author": "AntSword Loader",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@electron/remote": "^2.1.4",
+    "extract-zip": "^2.0.1"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.4.4",
+    "electron": "^45.7.0"
+  }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>AntSword::Loader</title>
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body>
+  <div id="container">
+    <header>
+      <img id="logo" src="../assets/logo.png" alt="AntSword" width="72" height="72">
+      <div>
+        <h1>AntSword::Loader</h1>
+        <p class="subtitle">中国蚁剑加载器 · <span id="arch">macOS arm64</span></p>
+      </div>
+    </header>
+
+    <main>
+      <p class="lead">请选择蚁剑（AntSword）源码/工作目录，或自动下载最新源码进行安装。</p>
+
+      <div id="existing" class="card hidden">
+        <div class="card-title">已配置的工作目录</div>
+        <div id="existing-path" class="path"></div>
+        <button id="launch-existing" class="secondary">启动已配置的 AntSword</button>
+      </div>
+
+      <div class="actions">
+        <button id="choose" class="primary">选择蚁剑源码目录</button>
+        <button id="install" class="secondary">下载并安装最新源码</button>
+        <button id="docs" class="link">使用文档</button>
+        <button id="quit" class="link">退出</button>
+      </div>
+
+      <div id="status" class="status"></div>
+      <div id="progress" class="progress hidden">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+    </main>
+
+    <footer>
+      <span id="version-info"></span>
+      <a id="github-link" href="https://github.com/AntSwordProject/antSword">github.com/AntSwordProject/antSword</a>
+    </footer>
+  </div>
+  <script src="setup.js"></script>
+</body>
+</html>
